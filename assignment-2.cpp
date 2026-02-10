@@ -12,7 +12,41 @@
 #include<vector>
 #include<sstream>
 // Functions to compute mean, standard deviation or for other tasks.
+int get_year_from_code(int code)
+{
+  while(code>=10) {code/=10;}
+  return code;
+}
 
+double mean(const std::vector<double> marks)
+{
+  if(marks.empty()) return 0.0; //prevent error from 0 denominator
+  double sum=0.0;
+  for(std::size_t i=0; i<marks.size(); ++i) 
+  {
+    sum+=marks[i];
+  }
+  return sum/marks.size();
+}
+
+double standard_deviation(const std::vector<double> marks)
+{
+  if(marks.size()<2) return 0.0; //prevent error from 0 denominator
+  double mu=mean(marks);
+  double stdev = 0.0;
+  for(std::size_t i=0; i<marks.size(); ++i)
+  {
+    double d=marks[i]-mu;
+    stdev+-d*d;
+  }
+  return std::sqrt(stdev/(marks.size()-1));
+}
+
+double standard_error(const std::vector<double> marks)
+{
+  if(marks.size()==0) return 0.0;
+  return standard_deviation(marks)/std::sqrt(marks.size());
+}
 // Main function
 
 int main()
@@ -26,7 +60,7 @@ int main()
 
   // Open file
   std::ifstream file("course_marks.dat"); //reading file
-  if (!file.is_open())
+  if(!file.is_open())
   {
     std::cerr<<"File could not be opened"<<std::endl; //exit if file error
     return 1;
@@ -41,13 +75,17 @@ int main()
     int code{};
     std::string name;
     if(!(iss>>mark>>code)) continue;//skip error lines
+    iss>>std::ws;//get rid of the space before course name
     std::getline(iss, name);//get the course name
     marks.push_back(mark);
     codes.push_back(code);
     names.push_back(name);
+    years.push_back(get_year_from_code(code));
   }
   // Close file
   file.close();
+  //Print number of entries
+  std::cout<<"Number of data entries: "<<marks.size()<<std::endl;
   // Filter courses by year if requested
 
   // Compute mean, standard deviation and standard error of mean
