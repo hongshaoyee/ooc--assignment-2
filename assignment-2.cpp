@@ -11,6 +11,8 @@
 #include<string>
 #include<vector>
 #include<sstream>
+#include<iterator>
+#include<algorithm>
 // Functions to compute mean, standard deviation or for other tasks.
 int get_year_from_code(int code)
 {
@@ -92,6 +94,17 @@ std::vector<double> get_mark_from_index(const std::vector<double> marks, const s
   }
   return marks_from_index;
 }
+
+void print_marks(std::vector<double> marks)
+{
+  std::vector<double>::iterator mark_begin=marks.begin();
+  std::vector<double>::iterator mark_end=marks.end();
+  for(std::vector<double>::iterator mark_iterator=mark_begin; mark_iterator!=mark_end; ++mark_iterator)
+  {
+    std::cout<<*mark_iterator<<" ";
+  }
+  std::cout << "\n";
+}
 // Main function
 
 int main()
@@ -117,7 +130,7 @@ int main()
   while(std::getline(file, line))
   {
     if(line.empty()) continue; //skip empty lines
-    std::istringstream iss(line);
+    std::istringstream iss(line); //put a line in a stringstream
     double mark{};
     int code{};
     std::string name;
@@ -131,12 +144,13 @@ int main()
   }
   // Close file
   file.close();
-  //Print number of entries
-  std::cout<<"Number of data entries: "<<marks.size()<<std::endl;
+  //Print marks list and compute mean, standard deviation and standard error of mean
+  print_stats(marks); 
+  print_marks(marks);
   // Filter courses by year if requested
   while(true)
   {
-    std::cout<<"Do you want to filter courses by year? y/n";
+    std::cout<<"Do you want to filter courses by year? y/n ";
     std::cin>>year_filter;
     if (year_filter=='y'||year_filter=='n') break;
   }
@@ -157,9 +171,9 @@ int main()
     }
     marks_filtered_by_year=get_mark_from_index(marks, get_index_for_year(years, input_year));
     print_stats(marks_filtered_by_year);
+    print_marks(marks_filtered_by_year);
   }
   
-  // Compute mean, standard deviation and standard error of mean
 
   // Output results, ordering by course name if requested
 
