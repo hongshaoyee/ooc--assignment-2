@@ -37,7 +37,7 @@ double standard_deviation(const std::vector<double> marks)
   for(std::size_t i=0; i<marks.size(); ++i)
   {
     double d=marks[i]-mu;
-    stdev+-d*d;
+    stdev+=d*d;
   }
   return std::sqrt(stdev/(marks.size()-1));
 }
@@ -144,7 +144,7 @@ int main()
   {
     while(true)
     {
-      std::cout<<"Enter a year you want to filter: 1/2/3/4";
+      std::cout<<"Enter a year you want to filter: 1/2/3/4 ";
       std::cin>>input_year; 
       if(std::cin.fail())
       {
