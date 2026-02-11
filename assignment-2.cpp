@@ -47,6 +47,33 @@ double standard_error(const std::vector<double> marks)
   if(marks.size()==0) return 0.0;
   return standard_deviation(marks)/std::sqrt(marks.size());
 }
+
+void print_stats(const std::vector<double> marks)
+{
+  std::cout<<std::fixed<<std::setprecision(2);//set precision to 2 decimal places
+  std::cout<<"Number of marks: "<<marks.size()<<"\n";
+  if(!marks.empty())
+  {
+    std::cout<<"Mean: "<<mean(marks)<<"\n";
+    std::cout<<"Standard deviation: "<<standard_deviation(marks)<<"\n";
+    std::cout<<"Stardard_error: "<<standard_error(marks)<<std::endl;
+  }
+}
+
+std::vector<std::size_t> get_index_for_year(const std::vector<int> years, int input_year)
+{
+  std::vector<std::size_t> index;
+  for(std::size_t i=0; i<years.size(); i++)
+  {
+    if(years[i]==input_year)
+    {
+      index.push_back(i);
+    }
+  }
+  return index;
+}
+
+
 // Main function
 
 int main()
