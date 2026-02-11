@@ -73,7 +73,25 @@ std::vector<std::size_t> get_index_for_year(const std::vector<int> years, int in
   return index;
 }
 
+std::vector<std::size_t> all_index(std::size_t n)
+{
+  std::vector<std::size_t> index;
+  for (std::size_t i=0; i<n; i++)
+  {
+    index.push_back(i);
+  }
+  return index;
+}
 
+std::vector<double> get_mark_from_index(const std::vector<double> marks, const std::vector<std::size_t> index)
+{
+  std::vector<double> marks_from_index;
+  for (std::size_t i=0; i<index.size(); i++)
+  {
+    marks_from_index.push_back(marks[i]);
+  }
+  return marks_from_index;
+}
 // Main function
 
 int main()
@@ -84,7 +102,9 @@ int main()
   std::vector<int> codes;
   std::vector<int> years;
   std::vector<std::string> names;
-
+  char year_filter('n'); //whether filter by year or not
+  int input_year{};
+  std::vector<double> marks_filtered_by_year;  
   // Open file
   std::ifstream file("course_marks.dat"); //reading file
   if(!file.is_open())
@@ -114,7 +134,31 @@ int main()
   //Print number of entries
   std::cout<<"Number of data entries: "<<marks.size()<<std::endl;
   // Filter courses by year if requested
-
+  while(true)
+  {
+    std::cout<<"Do you want to filter courses by year? y/n";
+    std::cin>>year_filter;
+    if (year_filter=='y'||year_filter=='n') break;
+  }
+  if(year_filter=='y')
+  {
+    while(true)
+    {
+      std::cout<<"Enter a year you want to filter: 1/2/3/4";
+      std::cin>>input_year; 
+      if(std::cin.fail())
+      {
+        std::cin.clear();
+        std::cin.ignore();
+        std::cout<<"Invalid input. Please enter 1, 2, 3, 4.\n";
+      }
+      if(input_year==1||input_year==2||input_year==3||input_year==4) break;
+      std::cout<<"Please enter 1, 2, 3 or 4.\n";
+    }
+    marks_filtered_by_year=get_mark_from_index(marks, get_index_for_year(years, input_year));
+    print_stats(marks_filtered_by_year);
+  }
+  
   // Compute mean, standard deviation and standard error of mean
 
   // Output results, ordering by course name if requested
