@@ -105,6 +105,22 @@ void print_marks(std::vector<double> marks)
   }
   std::cout << "\n";
 }
+
+void print_list_by_index(const std::vector<std::size_t> index,
+  const std::vector<double> marks, const std::vector<int> codes,
+  const std::vector<int> years, const std::vector<std::string> names)
+{
+  std::cout << "Mark   Code   Year  Course\n";
+  for(std::size_t i=0; i<index.size(); i++)
+  {
+    std::size_t k = index[i];
+    std::cout<<std::setw(5)<<marks[k]<<"  "
+    <<std::setw(5)<<codes[k]<< "   "
+    <<std::setw(2)<<years[k]<<"   "
+    <<names[k]<<"\n";
+  }
+}
+
 // Main function
 
 int main()
@@ -115,8 +131,10 @@ int main()
   std::vector<int> codes;
   std::vector<int> years;
   std::vector<std::string> names;
-  char year_filter('n'); //whether filter by year or not
+  char year_filter{'n'}; //whether filter by year or not
   int input_year{};
+  char course_filter{'n'};
+  std::vector<size_t> index_all;
   std::vector<double> marks_filtered_by_year;  
   // Open file
   std::ifstream file("course_marks.dat"); //reading file
@@ -173,9 +191,20 @@ int main()
     print_stats(marks_filtered_by_year);
     print_marks(marks_filtered_by_year);
   }
-  
-
-  // Output results, ordering by course name if requested
+  // ordering by course name if requested
+  while(true)
+  {
+    std::cout<<"Do you want to filter courses by course name? y/n ";
+    std::cin>>course_filter;
+    if (course_filter=='y'||course_filter=='n') break;
+  } 
+  if(course_filter=='y')
+  {
+    index_all=all_index(marks.size());
+    std::sort(index_all.begin(), index_all.end(), [&names](std::size_t a, std::size_t b)
+    {return names[a]<names[b];});//sort the index by course name alphabetically
+    print_list_by_index(index_all, marks, codes, years, names);
+  }
 
   return 0;
 }
